@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plasmé — The Intelligence</title>
+<meta name="description" content="Skin science, biohacking, and clinical intelligence. No filler. No fluff.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,200;0,300;1,200;1,300&family=DM+Serif+Display:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f7f5f1;--white:#fdfcfa;--black:#0d0c0a;--text:#1a1815;--muted:#7c7870;--faint:#b8b4ae;--border:#e0dbd3;--red:#8b0000}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Space Mono',monospace;overflow-x:hidden;cursor:crosshair}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.2rem 3rem;background:rgba(247,245,241,0.93);backdrop-filter:blur(16px);border-bottom:0.5px solid var(--border)}
+.nav-logo{display:flex;align-items:center;gap:1rem;text-decoration:none}
+.nav-wordmark{font-family:'Cormorant',serif;font-size:1.05rem;font-weight:200;letter-spacing:0.3em;text-transform:uppercase;color:var(--text)}
+.nav-wordmark span{color:var(--red)}
+.nav-right{display:flex;align-items:center;gap:2rem}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{font-size:0.55rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.2s}
+.nav-links a:hover,.nav-links a.active{color:var(--text)}
+.nav-cta{font-size:0.52rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--red);border:0.5px solid rgba(139,0,0,0.35);padding:0.35rem 0.9rem;text-decoration:none;transition:background 0.2s,color 0.2s}
+.nav-cta:hover{background:var(--red);color:var(--white)}
+.hero{min-height:100vh;display:grid;grid-template-columns:1.2fr 0.8fr;border-bottom:0.5px solid var(--border)}
+.hero-left{padding:10rem 3rem 4rem;border-right:0.5px solid var(--border);display:flex;flex-direction:column;justify-content:space-between}
+.hero-kicker{display:flex;align-items:center;gap:1rem;font-size:0.52rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--red);margin-bottom:2.5rem;animation:fadeUp 0.7s ease both}
+.hero-kicker::before{content:'';width:24px;height:0.5px;background:var(--red)}
+.hero-title{font-family:'DM Serif Display',serif;font-size:clamp(3rem,5.5vw,5.5rem);line-height:1.0;font-weight:400;letter-spacing:-0.02em;margin-bottom:2.5rem;animation:fadeUp 0.7s 0.1s ease both;opacity:0}
+.hero-title em{font-style:italic;color:var(--red)}
+.hero-body{font-size:0.68rem;line-height:2.1;color:var(--muted);max-width:420px;margin-bottom:3rem;letter-spacing:0.03em;animation:fadeUp 0.7s 0.2s ease both;opacity:0}
+.hero-cta{display:inline-flex;align-items:center;gap:1rem;font-size:0.54rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--text);text-decoration:none;border-bottom:0.5px solid var(--text);padding-bottom:3px;transition:color 0.2s,border-color 0.2s;animation:fadeUp 0.7s 0.3s ease both;opacity:0}
+.hero-cta:hover{color:var(--red);border-color:var(--red)}
+.hero-meta{display:flex;gap:3rem;animation:fadeUp 0.7s 0.4s ease both;opacity:0}
+.hero-stat-num{font-family:'DM Serif Display',serif;font-size:2.2rem;font-weight:400;line-height:1;color:var(--text);margin-bottom:0.3rem}
+.hero-stat-num span{color:var(--red);font-size:1.2rem}
+.hero-stat-label{font-size:0.46rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted)}
+.hero-right{padding:10rem 2.5rem 4rem;background:var(--white);display:flex;flex-direction:column;animation:fadeUp 0.7s 0.2s ease both;opacity:0}
+.hero-featured-label{font-size:0.48rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--red);margin-bottom:2rem;padding-bottom:1rem;border-bottom:0.5px solid var(--border)}
+.featured-post{padding:2rem 0;border-bottom:0.5px solid var(--border);text-decoration:none;display:block}
+.featured-post:last-child{border-bottom:none}
+.featured-post:hover .fp-title{color:var(--red)}
+.fp-tag{font-size:0.46rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--faint);margin-bottom:0.7rem}
+.fp-title{font-family:'DM Serif Display',serif;font-size:1.05rem;line-height:1.3;color:var(--text);margin-bottom:0.6rem;transition:color 0.2s}
+.fp-title em{font-style:italic}
+.fp-body{font-size:0.58rem;line-height:1.9;color:var(--muted);margin-bottom:0.6rem}
+.fp-read{font-size:0.48rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--red);opacity:0.6}
+.ticker{border-top:0.5px solid var(--border);border-bottom:0.5px solid var(--border);padding:0.7rem 0;overflow:hidden;background:var(--black)}
+.ticker-inner{display:flex;gap:3rem;white-space:nowrap;animation:ticker 25s linear infinite}
+.ticker-item{font-size:0.48rem;letter-spacing:0.25em;text-transform:uppercase;color:rgba(247,245,241,0.28);flex-shrink:0;display:flex;align-items:center;gap:1.5rem}
+.ticker-item::after{content:'·';color:rgba(139,0,0,0.4)}
+.ticker-item.accent{color:rgba(139,0,0,0.55)}
+.main{max-width:1200px;margin:0 auto;padding:6rem 3rem}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:3rem;border-bottom:0.5px solid var(--border);padding-bottom:1.2rem}
+.section-head h2{font-family:'DM Serif Display',serif;font-size:1.8rem;font-weight:400;color:var(--text)}
+.section-head h2 em{font-style:italic;color:var(--red)}
+.section-head a{font-size:0.5rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+.section-head a:hover{color:var(--red)}
+.post-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:0.5px solid var(--border);margin-bottom:6rem}
+.post-card{background:var(--bg);padding:2.4rem;display:flex;flex-direction:column;gap:1rem;text-decoration:none;color:inherit;position:relative;overflow:hidden;transition:background 0.25s}
+.post-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform 0.3s}
+.post-card:hover{background:var(--white)}
+.post-card:hover::after{transform:scaleX(1)}
+.post-card.large{grid-column:span 2;background:var(--white)}
+.pc-tag{font-size:0.44rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--red)}
+.pc-title{font-family:'DM Serif Display',serif;font-size:1.15rem;line-height:1.25;color:var(--text)}
+.pc-title.big{font-size:1.7rem}
+.pc-title em{font-style:italic}
+.pc-body{font-size:0.58rem;line-height:1.9;color:var(--muted)}
+.pc-footer{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:1.5rem;border-top:0.5px solid var(--border)}
+.pc-date{font-size:0.46rem;letter-spacing:0.12em;color:var(--faint)}
+.pc-read{font-size:0.46rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text);opacity:0.45}
+.pc-number{position:absolute;top:1.8rem;right:1.8rem;font-size:0.42rem;color:var(--border)}
+.hot-takes{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:0.5px solid var(--border);margin-bottom:6rem}
+.hot-take{background:var(--bg);padding:2rem 1.8rem;transition:background 0.2s;cursor:default}
+.hot-take:hover{background:var(--white)}
+.ht-number{font-size:0.46rem;letter-spacing:0.15em;color:var(--faint);margin-bottom:1rem}
+.ht-text{font-family:'DM Serif Display',serif;font-size:1rem;line-height:1.35;color:var(--text);margin-bottom:1rem}
+.ht-text em{font-style:italic;color:var(--red)}
+.ht-source{font-size:0.46rem;letter-spacing:0.12em;color:var(--muted)}
+.spotlight{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:0.5px solid var(--border);margin-bottom:6rem}
+.spotlight-left{background:var(--black);padding:3.5rem;display:flex;flex-direction:column;gap:1.5rem}
+.spotlight-right{background:var(--white);padding:3.5rem;display:flex;flex-direction:column;gap:1.5rem}
+.sl-kicker{font-size:0.48rem;letter-spacing:0.25em;text-transform:uppercase;color:rgba(139,0,0,0.55)}
+.sl-title{font-family:'DM Serif Display',serif;font-size:2.5rem;line-height:1.1;color:var(--white)}
+.sl-title em{font-style:italic;color:rgba(139,0,0,0.6)}
+.sl-body{font-size:0.62rem;line-height:2;color:rgba(247,245,241,0.4)}
+.sl-facts{display:flex;flex-direction:column;gap:1rem}
+.sl-fact{padding:1rem 1.2rem;border-left:1.5px solid rgba(139,0,0,0.35);background:rgba(255,255,255,0.03)}
+.sl-fact-label{font-size:0.44rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(139,0,0,0.5);margin-bottom:0.4rem}
+.sl-fact-val{font-size:0.62rem;line-height:1.8;color:rgba(247,245,241,0.55)}
+.sr-kicker{font-size:0.48rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--red)}
+.sr-title{font-family:'DM Serif Display',serif;font-size:2rem;line-height:1.1;color:var(--text)}
+.sr-title em{font-style:italic}
+.sr-list{display:flex;flex-direction:column;gap:0.8rem}
+.sr-item{display:flex;align-items:flex-start;gap:1rem;padding-bottom:0.8rem;border-bottom:0.5px solid var(--border);font-size:0.6rem;line-height:1.8;color:var(--muted)}
+.sr-item:last-child{border-bottom:none}
+.sr-item-num{font-size:0.44rem;color:var(--red);flex-shrink:0;padding-top:0.2rem}
+.longevity{background:var(--black);padding:4rem 3rem;display:grid;grid-template-columns:1fr 2fr;gap:4rem;align-items:center;margin-bottom:6rem;border:0.5px solid var(--border)}
+.lv-label{font-size:0.48rem;letter-spacing:0.25em;text-transform:uppercase;color:rgba(139,0,0,0.55)}
+.lv-title{font-family:'DM Serif Display',serif;font-size:2rem;line-height:1.15;color:var(--white);margin-top:1rem}
+.lv-title em{font-style:italic;color:rgba(139,0,0,0.55)}
+.lv-posts{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.lv-post{border-top:0.5px solid rgba(255,255,255,0.07);padding-top:1.5rem}
+.lv-post:hover .lv-post-title{color:rgba(139,0,0,0.65)}
+.lv-post-tag{font-size:0.42rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(139,0,0,0.5);margin-bottom:0.7rem}
+.lv-post-title{font-family:'DM Serif Display',serif;font-size:1rem;line-height:1.3;color:rgba(247,245,241,0.7);transition:color 0.2s;margin-bottom:0.6rem}
+.lv-post-title em{font-style:italic}
+.lv-post-body{font-size:0.54rem;line-height:1.8;color:rgba(247,245,241,0.28)}
+.email-capture{background:var(--white);border:0.5px solid var(--border);padding:4rem 3rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-bottom:6rem}
+.ec-title{font-family:'DM Serif Display',serif;font-size:2.2rem;line-height:1.15;color:var(--text)}
+.ec-title em{font-style:italic;color:var(--red)}
+.ec-body{font-size:0.62rem;line-height:2;color:var(--muted);margin-top:1rem}
+.ec-form{display:flex;flex-direction:column;gap:1rem}
+.ec-label{font-size:0.48rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--red)}
+.ec-input{background:transparent;border:none;border-bottom:0.5px solid var(--border);padding:0.8rem 0;font-family:'Space Mono',monospace;font-size:0.68rem;color:var(--text);outline:none;transition:border-color 0.2s;width:100%}
+.ec-input::placeholder{color:var(--faint)}
+.ec-input:focus{border-color:var(--red)}
+.ec-btn{background:var(--black);color:var(--white);border:none;padding:1rem 2rem;font-family:'Space Mono',monospace;font-size:0.54rem;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer;transition:background 0.2s;align-self:flex-start;margin-top:0.5rem}
+.ec-btn:hover{background:var(--red)}
+.ec-note{font-size:0.44rem;color:var(--faint)}
+footer{background:var(--black);padding:4rem 3rem 2rem;border-top:0.5px solid var(--border)}
+.footer-top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:3rem;margin-bottom:3rem;padding-bottom:3rem;border-bottom:0.5px solid rgba(255,255,255,0.06)}
+.footer-brand-name{font-family:'Cormorant',serif;font-size:1.05rem;font-weight:200;letter-spacing:0.3em;text-transform:uppercase;color:var(--white);margin-bottom:0.8rem}
+.footer-brand-name span{color:var(--red)}
+.footer-tagline{font-size:0.5rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(247,245,241,0.22);line-height:2.3}
+.footer-col-title{font-size:0.44rem;letter-spacing:0.25em;text-transform:uppercase;color:rgba(139,0,0,0.55);margin-bottom:1.2rem}
+.footer-links{display:flex;flex-direction:column;gap:0.7rem}
+.footer-links a{font-size:0.55rem;color:rgba(247,245,241,0.28);text-decoration:none;transition:color 0.2s}
+.footer-links a:hover{color:rgba(247,245,241,0.7)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center}
+.footer-copy{font-size:0.44rem;letter-spacing:0.12em;color:rgba(247,245,241,0.18)}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity 0.55s ease,transform 0.55s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:900px){
+  nav{padding:1rem 1.5rem}.nav-links{display:none}
+  .hero{grid-template-columns:1fr}.hero-right{display:none}
+  .hero-left{padding:8rem 1.5rem 4rem}
+  .main{padding:4rem 1.5rem}
+  .post-grid,.hot-takes{grid-template-columns:1fr}.post-card.large{grid-column:span 1}
+  .hot-takes{grid-template-columns:1fr 1fr}
+  .spotlight,.longevity,.email-capture{grid-template-columns:1fr}
+  .lv-posts{grid-template-columns:1fr}
+  footer{padding:3rem 1.5rem 2rem}.footer-top{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;gap:0.5rem}
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">
+    <svg width="26" height="26" viewBox="0 0 80 80" fill="none"><path d="M14 26 Q28 14 40 20 Q52 26 66 14" stroke="#1a1815" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M14 54 Q28 66 40 60 Q52 54 66 66" stroke="#1a1815" stroke-width="1.4" fill="none" stroke-linecap="round"/><line x1="19" y1="29" x2="19" y2="51" stroke="rgba(139,0,0,0.3)" stroke-width="1"/><line x1="29" y1="23" x2="29" y2="57" stroke="rgba(139,0,0,0.3)" stroke-width="1"/><line x1="40" y1="20" x2="40" y2="60" stroke="rgba(139,0,0,0.6)" stroke-width="1.1"/><line x1="51" y1="23" x2="51" y2="57" stroke="rgba(139,0,0,0.3)" stroke-width="1"/><line x1="61" y1="29" x2="61" y2="51" stroke="rgba(139,0,0,0.3)" stroke-width="1"/><circle cx="40" cy="40" r="4" fill="#8b0000"/></svg>
+    <div class="nav-wordmark">Plasm<span>é</span></div>
+  </a>
+  <div class="nav-right">
+    <div class="nav-links">
+      <a href="index.html" class="active">Journal</a>
+      <a href="about.html">About</a>
+      <a href="quiz.html">Skin Analysis</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <a href="contact.html" class="nav-cta">Join Waitlist</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div>
+      <div class="hero-kicker">The Intelligence</div>
+      <h1 class="hero-title">Skin science<br>for people who<br>want the <em>truth.</em></h1>
+      <p class="hero-body">No filler. No fluff. Just the biology, the chemistry, and the clinical reality behind what actually happens to your skin.</p>
+      <a href="#posts" class="hero-cta">Read the latest →</a>
+    </div>
+    <div class="hero-meta">
+      <div><div class="hero-stat-num">6<span>+</span></div><div class="hero-stat-label">Yrs Clinical Experience</div></div>
+      <div><div class="hero-stat-num">CA</div><div class="hero-stat-label">Licensed Phlebotomist</div></div>
+      <div><div class="hero-stat-num">0</div><div class="hero-stat-label">Sponsored Content. Ever.</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-featured-label">Latest Posts</div>
+    <a href="#" class="featured-post"><div class="fp-tag">Skin Science</div><div class="fp-title">Your ferritin levels are showing — <em>on your face</em></div><div class="fp-body">Iron deficiency tanks collagen synthesis and shows up as dullness long before a diagnosis.</div><div class="fp-read">Read →</div></a>
+    <a href="#" class="featured-post"><div class="fp-tag">Hot Take</div><div class="fp-title">"Clean beauty" is a <em>marketing term,</em> not a safety standard</div><div class="fp-body">There is no regulatory definition of clean beauty in the US. None. What you're buying is a vibe.</div><div class="fp-read">Read →</div></a>
+    <a href="#" class="featured-post"><div class="fp-tag">Biohacking</div><div class="fp-title">The longevity protocol <em>your skin is already running</em></div><div class="fp-body">Your skin turns over every 28 days. One of the most regenerative systems in your body.</div><div class="fp-read">Read →</div></a>
+  </div>
+</section>
+
+<div class="ticker"><div class="ticker-inner"><span class="ticker-item accent">New</span><span class="ticker-item">Hematic Arts</span><span class="ticker-item">Lab Science</span><span class="ticker-item">Regenerative Aesthetics</span><span class="ticker-item">Precision Skincare</span><span class="ticker-item accent">No Ads. No Sponsors.</span><span class="ticker-item">Clinical Intelligence</span><span class="ticker-item">Biohacking</span><span class="ticker-item">Longevity</span><span class="ticker-item accent">@plasméskn</span><span class="ticker-item">Hematic Arts</span><span class="ticker-item">Lab Science</span><span class="ticker-item">Regenerative Aesthetics</span><span class="ticker-item">Precision Skincare</span><span class="ticker-item accent">No Ads. No Sponsors.</span><span class="ticker-item">Clinical Intelligence</span><span class="ticker-item">Biohacking</span><span class="ticker-item">Longevity</span><span class="ticker-item accent">@plasméskn</span></div></div>
+
+<main class="main" id="posts">
+  <div class="section-head reveal"><h2>Latest <em>Intelligence</em></h2><a href="#">All posts →</a></div>
+  <div class="post-grid reveal">
+    <a href="#" class="post-card large"><div class="pc-number">001</div><div class="pc-tag">Skin Science</div><div class="pc-title big">What your blood work<br>can tell you about<br><em>your skin</em></div><div class="pc-body">Ferritin, inflammation markers, glucose — they all surface on your face long before a diagnosis. The clinical connections the beauty industry refuses to talk about.</div><div class="pc-footer"><div class="pc-date">May 2025</div><div class="pc-read">Read →</div></div></a>
+    <a href="#" class="post-card"><div class="pc-number">002</div><div class="pc-tag">Hot Take</div><div class="pc-title">The barrier problem <em>nobody wants to discuss</em></div><div class="pc-body">Stripping your skin in the name of deep cleansing is one of the most pervasive myths in modern skincare.</div><div class="pc-footer"><div class="pc-date">Apr 2025</div><div class="pc-read">Read →</div></div></a>
+    <a href="#" class="post-card"><div class="pc-number">003</div><div class="pc-tag">Ingredients</div><div class="pc-title">Retinol, retinal, retinoids — <em>what the difference means</em></div><div class="pc-body">The vitamin A conversation is muddied by marketing. A breakdown of conversion rates, stability, and who benefits.</div><div class="pc-footer"><div class="pc-date">Apr 2025</div><div class="pc-read">Read →</div></div></a>
+    <a href="#" class="post-card"><div class="pc-number">004</div><div class="pc-tag">Biohacking</div><div class="pc-title">Cold exposure and <em>skin inflammation</em> — what the data shows</div><div class="pc-body">Cold therapy is everywhere. Here's what it actually does to your skin barrier and inflammatory response.</div><div class="pc-footer"><div class="pc-date">Mar 2025</div><div class="pc-read">Read →</div></div></a>
+    <a href="#" class="post-card"><div class="pc-number">005</div><div class="pc-tag">Skin Science</div><div class="pc-title">Why <em>inflammation</em> is the real aging mechanism</div><div class="pc-body">Inflammaging — chronic low-grade inflammation — is the underlying driver of almost every visible skin aging sign.</div><div class="pc-footer"><div class="pc-date">Mar 2025</div><div class="pc-read">Read →</div></div></a>
+  </div>
+
+  <div class="section-head reveal"><h2><em>Hot Takes</em></h2></div>
+  <div class="hot-takes reveal">
+    <div class="hot-take"><div class="ht-number">01 —</div><div class="ht-text">SPF 100 is not <em>twice</em> the protection of SPF 50.</div><div class="ht-source">Photobiology · FDA Data</div></div>
+    <div class="hot-take"><div class="ht-number">02 —</div><div class="ht-text">Your <em>skin microbiome</em> is more important than your cleanser.</div><div class="ht-source">Dermal Microbiology</div></div>
+    <div class="hot-take"><div class="ht-number">03 —</div><div class="ht-text">"Non-comedogenic" has no <em>legal definition.</em></div><div class="ht-source">FDA Cosmetic Regulation</div></div>
+    <div class="hot-take"><div class="ht-number">04 —</div><div class="ht-text">Collagen supplements don't <em>reach your skin</em> intact.</div><div class="ht-source">Peptide Absorption Research</div></div>
+  </div>
+
+  <div class="section-head reveal"><h2>Ingredient <em>Spotlight</em></h2></div>
+  <div class="spotlight reveal">
+    <div class="spotlight-left"><div class="sl-kicker">This Month's Deep Dive</div><div class="sl-title">Niacin-<em>amide</em></div><div class="sl-body">One of the most clinically validated skincare ingredients on the market — and one of the most misunderstood.</div><div class="sl-facts"><div class="sl-fact"><div class="sl-fact-label">Mechanism</div><div class="sl-fact-val">Inhibits melanosome transfer from melanocytes to keratinocytes — that's how it reduces hyperpigmentation</div></div><div class="sl-fact"><div class="sl-fact-label">Barrier Function</div><div class="sl-fact-val">Increases ceramide synthesis. Strengthens the lipid barrier. Not optional if you're using actives.</div></div><div class="sl-fact"><div class="sl-fact-label">Optimal Concentration</div><div class="sl-fact-val">2–5% for most skin types. Above 10% can cause flushing in sensitive skin.</div></div></div></div>
+    <div class="spotlight-right"><div class="sr-kicker">What It Actually Does</div><div class="sr-title">Five things <em>worth knowing</em></div><div class="sr-list"><div class="sr-item"><div class="sr-item-num">01</div>Reduces sebum production — not through hormonal pathways. Works directly on sebaceous gland activity.</div><div class="sr-item"><div class="sr-item-num">02</div>Can be layered with vitamin C, retinoids, and AHAs. The "they cancel each other out" myth is outdated.</div><div class="sr-item"><div class="sr-item-num">03</div>Supports NAD+ metabolism in skin cells — this is the longevity connection you keep hearing about.</div><div class="sr-item"><div class="sr-item-num">04</div>Water-soluble and stable. Cheap to produce — expensive products have no excuse for under-dosing it.</div><div class="sr-item"><div class="sr-item-num">05</div>One of the few ingredients with data supporting both anti-aging and barrier repair simultaneously.</div></div></div>
+  </div>
+
+  <div class="longevity reveal">
+    <div><div class="lv-label">Topic Pillar</div><div class="lv-title">Longevity<br>&amp; <em>Skin</em></div></div>
+    <div class="lv-posts">
+      <div class="lv-post"><div class="lv-post-tag">Longevity</div><div class="lv-post-title">Autophagy, fasting, and <em>what it does to your skin</em></div><div class="lv-post-body">The cellular cleanup mechanism every longevity researcher is talking about — and its direct effects on skin renewal.</div></div>
+      <div class="lv-post"><div class="lv-post-tag">Longevity</div><div class="lv-post-title">Why your skin ages faster than <em>the rest of you</em></div><div class="lv-post-body">Environmental exposure, oxidative stress, and the epigenetic clock explained.</div></div>
+      <div class="lv-post"><div class="lv-post-tag">Longevity</div><div class="lv-post-title">Senescent cells are <em>the enemy.</em> Here's what clears them.</div><div class="lv-post-body">Zombie cells that refuse to die are a primary driver of skin aging. The emerging science of senolytics.</div></div>
+    </div>
+  </div>
+
+  <div class="email-capture reveal">
+    <div><div class="ec-title">Intelligence,<br><em>delivered.</em></div><p class="ec-body">Short, clinical, no-fluff posts straight to your inbox. No marketing. No sponsors. Just science.</p></div>
+    <div class="ec-form"><div class="ec-label">Join the list</div><input class="ec-input" type="text" placeholder="First name"/><input class="ec-input" type="email" placeholder="Email address"/><button class="ec-btn">Subscribe →</button><div class="ec-note">No spam. Unsubscribe anytime.</div></div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-top">
+    <div><div class="footer-brand-name">Plasm<span>é</span></div><div class="footer-tagline">Hematic Arts · Lab Science · Aesthetics<br>California · Est. 2025</div></div>
+    <div><div class="footer-col-title">Topics</div><div class="footer-links"><a href="#">Skin Science</a><a href="#">Biohacking</a><a href="#">Longevity</a><a href="#">Ingredients</a><a href="#">Hot Takes</a></div></div>
+    <div><div class="footer-col-title">Studio</div><div class="footer-links"><a href="about.html">About</a><a href="quiz.html">Skin Analysis</a><a href="contact.html">Waitlist</a><a href="https://instagram.com/plasméskn">@plasméskn</a></div></div>
+  </div>
+  <div class="footer-bottom"><div class="footer-copy">© 2025 Plasmé · All rights reserved · No sponsored content</div><div class="footer-copy">Hematic Arts · Lab Science · Aesthetics</div></div>
+</footer>
+
+<script>
+const r=document.querySelectorAll('.reveal');
+const o=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visible');o.unobserve(x.target)}})},{threshold:0.08});
+r.forEach(x=>o.observe(x));
+</script>
+</body>
+</html>
